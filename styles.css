@@ -1,0 +1,637 @@
+body {
+    font-family: 'Prompt', sans-serif;
+    background-color: #f9fafb;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #ccc;
+    padding-bottom: 10px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    color: #1f2937;
+}
+
+.status-bar {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.status-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    color: #6b7280;
+}
+
+.status-indicator.online {
+    width: 10px;
+    height: 10px;
+    background-color: #4ade80;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.main-content {
+    margin-top: 30px;
+    display: grid;
+    gap: 30px;
+}
+
+/* กล้อง ESP32-CAM */
+.camera-section {
+    padding: 20px;
+    background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+    border: 2px solid #a7f3d0;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.camera-frame {
+    margin-top: 15px;
+    display: flex;
+    justify-content: center;
+    position: relative;
+}
+
+.camera-frame img {
+    width: 100%;
+    max-width: 640px;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease;
+}
+
+.camera-frame img:hover {
+    transform: scale(1.02);
+}
+
+.control-panel {
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e5e7eb;
+}
+
+.panel-title {
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: #1f2937;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.panel-section {
+    margin-bottom: 20px;
+}
+
+.mode-selector {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.mode-btn {
+    padding: 12px 24px;
+    border: 2px solid #e5e7eb;
+    background-color: #ffffff;
+    border-radius: 10px;
+    cursor: pointer;
+    flex: 1;
+    min-width: 150px;
+    touch-action: manipulation;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    color: #6b7280;
+}
+
+.mode-btn:hover {
+    border-color: #4ade80;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(74, 222, 128, 0.2);
+}
+
+.mode-btn.active {
+    background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%);
+    color: white;
+    border-color: #22c55e;
+    box-shadow: 0 4px 12px rgba(74, 222, 128, 0.3);
+}
+
+.section-title {
+    margin-bottom: 15px;
+    color: #374151;
+    font-weight: 500;
+}
+
+.control-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.control-arrow-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    justify-items: center;
+    align-items: center;
+    max-width: 350px;
+    margin: 0 auto;
+}
+
+.control-btn {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    border: 2px solid #e2e8f0;
+    border-radius: 16px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    touch-action: manipulation;
+    transition: all 0.3s ease;
+    color: #475569;
+}
+
+.control-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    border-color: #4ade80;
+    background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+}
+
+.control-btn:active {
+    transform: translateY(-1px) scale(0.98);
+}
+
+.control-btn i {
+    font-size: 20px;
+}
+
+.control-btn span {
+    font-size: 11px;
+    text-align: center;
+    line-height: 1.2;
+    font-weight: 500;
+}
+
+.control-btn.power-btn {
+    width: 180px;
+    height: 70px;
+    background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%);
+    color: white;
+    border-color: #22c55e;
+    box-shadow: 0 4px 12px rgba(74, 222, 128, 0.3);
+}
+
+.control-btn.power-btn:hover {
+    background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(74, 222, 128, 0.4);
+}
+
+.control-btn.power-btn.active {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    border-color: #dc2626;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+}
+
+.control-btn.power-btn.active:hover {
+    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+    box-shadow: 0 8px 20px rgba(239, 68, 68, 0.4);
+}
+
+.notification {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    left: 20px;
+    max-width: 400px;
+    margin-left: auto;
+    background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+    color: #065f46;
+    padding: 15px 20px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    border: 1px solid #6ee7b7;
+    display: none;
+    align-items: center;
+    gap: 10px;
+    z-index: 1000;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.notification.show {
+    display: flex;
+}
+
+/* Desktop Enhancements */
+@media (min-width: 1024px) {
+    .main-content {
+        grid-template-columns: 1fr 400px;
+        gap: 40px;
+        align-items: start;
+    }
+    
+    .camera-section {
+        grid-column: 1 / -1;
+        margin-bottom: 20px;
+    }
+    
+    .control-panel {
+        padding: 30px;
+    }
+    
+    .control-arrow-grid {
+        max-width: 300px;
+        gap: 20px;
+    }
+    
+    .control-btn {
+        width: 85px;
+        height: 85px;
+    }
+    
+    .control-btn i {
+        font-size: 22px;
+    }
+    
+    .control-btn span {
+        font-size: 12px;
+    }
+    
+    .notification {
+        right: 30px;
+        left: auto;
+        max-width: 350px;
+    }
+}
+
+/* Tablet Styles */
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+    }
+
+    .header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 15px;
+        padding-bottom: 15px;
+    }
+
+    .logo {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .logo h1 {
+        font-size: 1.4rem;
+    }
+
+    .status-bar {
+        width: 100%;
+        justify-content: center;
+        gap: 20px;
+        background: rgba(255, 255, 255, 0.8);
+        padding: 10px;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .status-item {
+        font-size: 13px;
+        font-weight: 500;
+    }
+
+    .main-content {
+        gap: 20px;
+    }
+
+    .camera-section {
+        padding: 15px;
+        margin-bottom: 10px;
+    }
+
+    .panel-title {
+        font-size: 18px;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .control-panel {
+        padding: 20px 15px;
+    }
+
+    .mode-selector {
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 20px;
+    }
+
+    .mode-btn {
+        width: 100%;
+        min-width: auto;
+        padding: 15px 20px;
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    .section-title {
+        text-align: center;
+        font-size: 16px;
+        margin-bottom: 20px;
+    }
+
+    .control-arrow-grid {
+        gap: 12px;
+        max-width: 260px;
+    }
+
+    .control-btn {
+        width: 75px;
+        height: 75px;
+    }
+
+    .control-btn i {
+        font-size: 20px;
+    }
+
+    .control-btn span {
+        font-size: 10px;
+        font-weight: 600;
+    }
+
+    .control-btn.power-btn {
+        width: 200px;
+        height: 65px;
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    .notification {
+        bottom: 15px;
+        right: 15px;
+        left: 15px;
+        padding: 12px 15px;
+        font-size: 14px;
+    }
+}
+
+/* Mobile Styles - ปรับปรุงใหม่ */
+@media (max-width: 480px) {
+    .container {
+        padding: 10px;
+    }
+
+    .header {
+        padding-bottom: 12px;
+        gap: 12px;
+    }
+
+    .logo i {
+        font-size: 1.5rem !important;
+    }
+
+    .logo h1 {
+        font-size: 1.1rem;
+        line-height: 1.3;
+    }
+
+    .status-bar {
+        flex-direction: column;
+        gap: 8px;
+        padding: 8px;
+    }
+
+    .status-item {
+        justify-content: center;
+        font-size: 12px;
+    }
+
+    .main-content {
+        gap: 15px;
+        margin-top: 20px;
+    }
+
+    .camera-section {
+        padding: 12px;
+    }
+
+    .panel-title {
+        font-size: 16px;
+        margin-bottom: 15px;
+    }
+
+    .control-panel {
+        padding: 15px 10px;
+    }
+
+    .mode-selector {
+        gap: 6px;
+        margin-bottom: 15px;
+    }
+
+    .mode-btn {
+        padding: 12px 15px;
+        font-size: 14px;
+        border-radius: 8px;
+    }
+
+    .section-title {
+        font-size: 14px;
+        margin-bottom: 15px;
+    }
+
+    .control-container {
+        gap: 15px;
+    }
+
+    .control-arrow-grid {
+        gap: 8px;
+        max-width: 200px;
+    }
+
+    .control-btn {
+        width: 60px;
+        height: 60px;
+        border-radius: 12px;
+        gap: 4px;
+    }
+
+    .control-btn i {
+        font-size: 16px;
+    }
+
+    .control-btn span {
+        font-size: 8px;
+        font-weight: 700;
+        line-height: 1.1;
+    }
+
+    .control-btn.power-btn {
+        width: 160px;
+        height: 50px;
+        font-size: 14px;
+        margin-top: 5px;
+    }
+
+    .notification {
+        bottom: 10px;
+        right: 10px;
+        left: 10px;
+        padding: 10px 12px;
+        font-size: 13px;
+        border-radius: 8px;
+    }
+}
+
+/* Extra Small Mobile - สำหรับจอเล็กมาก */
+@media (max-width: 360px) {
+    .container {
+        padding: 8px;
+    }
+
+    .logo h1 {
+        font-size: 1rem;
+    }
+
+    .control-arrow-grid {
+        max-width: 180px;
+        gap: 6px;
+    }
+
+    .control-btn {
+        width: 50px;
+        height: 50px;
+    }
+
+    .control-btn i {
+        font-size: 14px;
+    }
+
+    .control-btn span {
+        font-size: 7px;
+    }
+
+    .control-btn.power-btn {
+        width: 140px;
+        height: 45px;
+        font-size: 12px;
+    }
+
+    .mode-btn {
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+}
+
+/* Touch feedback สำหรับมือถือ */
+@media (hover: none) and (pointer: coarse) {
+    .control-btn:hover {
+        transform: none;
+        box-shadow: none;
+        background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+        border-color: #e2e8f0;
+    }
+    
+    .control-btn:active {
+        transform: scale(0.95);
+        background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+        border-color: #4ade80;
+    }
+    
+    .mode-btn:hover {
+        transform: none;
+        box-shadow: none;
+        border-color: #e5e7eb;
+    }
+    
+    .mode-btn:active {
+        transform: scale(0.98);
+    }
+    
+    .mode-btn.active:hover {
+        background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%);
+        border-color: #22c55e;
+    }
+    
+    .control-btn.power-btn:hover {
+        transform: none;
+        background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%);
+    }
+    
+    .control-btn.power-btn:active {
+        transform: scale(0.98);
+    }
+    
+    .control-btn.power-btn.active:hover {
+        background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    }
+}
+
+/* ปรับปรุงการแสดงผลแนวตั้งสำหรับมือถือ */
+@media (max-width: 768px) and (orientation: portrait) {
+    .main-content {
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .camera-section {
+        order: 1;
+    }
+    
+    .control-panel {
+        order: 2;
+    }
+}
